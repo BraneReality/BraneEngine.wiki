@@ -1,7 +1,11 @@
 Hi there! If you're reading this you must want to help us work on Brane Engine. Happy to have you!
 
 # Setting up
-_Download it and then fix bugs until it works_ - What I want to say
+"_Download it and then fix bugs until it works_"
+## Prerequisites 
+It's recommended to install a python interpreter, as well as the LunarG Vulkan SDK. <br/>
+https://www.python.org/downloads/ <br/>
+https://www.lunarg.com/vulkan-sdk/ <br/>
 ## Downloading
 To clone the project, first, navigate the git bash to the directory that you want to put the project in, and then run these commands:
 ```
