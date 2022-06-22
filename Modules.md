@@ -32,11 +32,13 @@ Multithreaded Foreach: 6ms
 -----------------------------
 Release mode
 =============================
-Number of entities: 2,000,000
-Single thread Foreach: 99ms
-Multithreaded Foreach: 14ms
+Number of entities: 20,000,000
+Single thread Foreach: 1009ms
+Multithreaded Foreach: 130ms
 ```
+I tried to keep bumping up the number of entities in the release build until it hit about 1 second for the non-multithreaded Foreach, and we can see that the system is able to iterate over about 20 million entities a second. In a controlled environment with basically no processing happening in the actual loop so take it with a grain of salt. 
 
+In the future, I would like to look into the possibility of using a raw function pointer instead of std::function to avoid its overhead, especially when we start jit compiling scripts. 
 ## assets
 ## graphics
 ## input
