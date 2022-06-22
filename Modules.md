@@ -20,7 +20,7 @@ The beating heart of the engine. As performance is critical for any VR applicati
 
 One hurdle I had to overcome while creating the engine was the fact that I want users to be able to define their own components, after compile time. This is not currently supported by any major ECS libraries, so I had to create my own. Fortunately I seem to have done a decent job and it's not incredibly slow. The system uses an archetype paradigm, with paged chunks for memory storage, and a custom build reflection system for creating components at runtime. 
 ### Performance 
-In tests, there is one labeled `ForEachParellelTest`, this test serves a dual purpose. One, to make sure multithreaded for-each calls are working as intended. Second, to get a rough benchmark of speed. All it does is create a specified number of entitles, add a single component to each that contains a uint64 and then measure how long it takes to iterate over all the entities and increment that variable. After some recent optimizations, are the current benchmarks for speed.
+In tests, there is one labeled `ForEachParellelTest`, this test serves a dual purpose. One, to make sure multithreaded for-each calls are working as intended. Second, to get a rough benchmark of speed. All it does is create a specified number of entitles, add a single component to each that contains a uint64 and then measure how long it takes to iterate over all the entities and set that variable. After some recent optimizations, these are the current benchmarks for speed.
 ```
 Processor: Ryzen 7 3700X
 -----------------------------
