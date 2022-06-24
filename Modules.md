@@ -44,13 +44,38 @@ There is also the (not yet unimplemented) chunk system. Chunks will include the 
 ## graphics
 The graphics system is built on top of Vulkan to allow us the highest possible optimization potential, but also to let us do cool things like mesh and texture streaming. 
 ## input
+Yet to be implemented
 ## networking
+The most important feature of the engine, networking. Brane Engine's networking module is built upon asio, this is because of its built in multithreading support, and general ease of use. Because of this, all networking runs on it's own separate thread, allowing us to download assets in the background with almost no impact upon the users experience. 
+The module works through two main types of communication. Requests and Streams. Requests work in a very similar way to http requests, you send a message with a label that allows the correct server callback to be triggered, and then when a response is received your callback is triggered. Streams on the other hand allow you to send a continuous "stream" of messages to a specific callback. You first use a request to negotiate a stream ID, and then you can set up a listener that will funnel all the messages from that stream to a specified callback. This is more useful for things like mesh/texture streaming. 
+In the future UDP support is also planned for more time sensitive communications such as voice chat and state syncing. 
 ## fileManager
+A set of helper functions that quite honestly could just be a namespace, but it's a class since we might want to extend it to support caching files in ram in the future... Long shot but possible. 
 ## client
 ## assetServer
 ## editor
 ## runtimeServer
 ## runtime
+A set of functions in a namespace that tie everything together. The runtime makes sure that everything is properly setup, run, and disposed of. It also keeps a list of all current modules and keeps track of the timeline. It is also responsible for the main run loop and triggering the timeline to run.
 ## utility
+A set of random classes that don't really belong to a module so they're all dumped here. 
+### AsyncQueue 
+A thread safe queue class that's only used for connection message passing. It could probably be moved to the networking module...
+### Clock
+At the moment this only contains the Stopwatch class that I use for profiling stuff in tests, but will probably be expanded into it's own common module to keep track of time related things.
+### hex.h
+The functions for converting to and from hexadecimal, currently used for asset IDs.
+### serializedData 
+This is a set of classes that we use to pass any form of serialized data with, a very core and essential set of classes, but not belonging to any one module. 
+### shared recursive mutex
+A combination of the shared and recursive mutex classes. It's recursive and shareable. Essential to the Chunk class and ECS thread safety.
+### stack allocate
+A header file that defines a preprocessor that allows us to allocate vectors on the stack instead of the heap... Currently used in the ECS system where templates would usually stack allocate stuff, but we can't because runtime. Complete overengineering, whoever came up with this code is dumb. Don't use this.
+### static index vector
+A vector that ensures that once an object has been added to it, it's index will not change. It also has deletion and insertion functions that make sure that deleted indexes get reused.
+### thread pool
+The thread pool for brane engine. Similar to the Unity jobs system, but much more prone to errors. Use anytime you want easy multithreading. It's automatically initialized by the runtime so you should be able to interact with it at any time through it's static methods. 
 ## config
+All this does is load the config.json file at startup, and then allow you to grab it through the static json() method at any time. You can also use the static save() function to save the config if you've made changes.
 ## tests
+Woefully underused module. The testing module is a separate build target using gtest that if extended right will reduce the amount of bugs in our program. 
