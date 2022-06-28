@@ -52,11 +52,15 @@ In the future UDP support is also planned for more time sensitive communications
 ## fileManager
 A set of helper functions that quite honestly could just be a namespace, but it's a class since we might want to extend it to support caching files in ram in the future... Long shot but possible. 
 ## client
+The Brane Surfer, the way to enter the wonderous worlds that shall eventually be created with this engine. Currently just loads a single model and does nothing fancy
 ## assetServer
+Where the bulk of the work has been done so far. This server build stores assets, user data, permissions for users and assets, as well as the structure of worlds themselves. Basically the cloud build folder of the game, as well as a database.
 ## editor
+The main way to interact with the asset server, the goal is that you will be able to fully build and manage worlds from this application.
 ## runtimeServer
+This is what stores the runtime state of worlds, runs voice chat, handles rollback networking, etc. 
 ## runtime
-A set of functions in a namespace that tie everything together. The runtime makes sure that everything is properly setup, run, and disposed of. It also keeps a list of all current modules and keeps track of the timeline. It is also responsible for the main run loop and triggering the timeline to run.
+A set of functions in a namespace that ties everything together. The runtime makes sure that everything is properly setup, run, and disposed of. It also keeps a list of all current modules and keeps track of the timeline. It is also responsible for the main run loop and triggering the timeline to run.
 ## utility
 A set of random classes that don't really belong to a module so they're all dumped here. 
 ### AsyncQueue 
