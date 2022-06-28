@@ -29,3 +29,5 @@ switch(...)
    }
 }
 ```
+## Everything else
+Just make it look nice, I'll add stuff here as I run into it. 
