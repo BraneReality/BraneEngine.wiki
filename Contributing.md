@@ -1,8 +1,7 @@
-# Discord
+## Discord
 Our main method of communication is through Discord, make sure to grab the Engine Dev roll if you plan on contributing so that you get access to the correct channels: https://discord.gg/u6q3UcqSMH
-# Forking 
+## Forking 
 To make your own contributions and changes you will need your own copy of the project. To do this, click the "Fork" button currently visible at the top right of the screen. This will guide you through creating your own copy of the project. Then after you have that done, clone and set up the project using the instructions in [Build Setup](Build-Setup) but with the repo link replaced with your forked version.
-# Contributing
 ## Selecting a task 
 The easiest way to choose what to do is to check out our repo's [project bord](https://github.com/WireWhiz/BraneEngine/projects/1) and choose one of the currently open issues in the "todo" column. Once you've chosen one, tell us on the discord and I'll move it over and assign it to you. This also goes for issues not on the board or issues that you have opened and wish to work on. 
 ## Working on a task
