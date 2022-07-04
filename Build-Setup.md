@@ -15,4 +15,6 @@ git submodule update --init --recursive
 ```
 This will download the project and external libraries. 
 ## Building 
-Currently, we use CMake as a build system so most modern IDEs will be able to detect that and configure themselves automatically. For visual studio, this means using the "open local folder" option instead of opening a VS project. It should be possible to build a project file with cmake but I don't know enough to do that yet. (If you do please tell me)
+Currently, we use CMake as a build system so most modern IDEs will be able to detect that and configure themselves automatically. 
+### Visual Studio
+First, make sure that you have the "Desktop development with C++" package installed, with "C++ CMake tools for Windows" checked. As the project is a native CMake project this means that we don't have a visual studio project file. To open the project, use the open local folder option from the launcher or File->Open->Folder from the main menu bar. VS should automatically detect the CMakeLists.txt and load in the build targets. You can then select them using the dropdown menu built into the run button. 
