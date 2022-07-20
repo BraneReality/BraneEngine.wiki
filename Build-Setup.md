@@ -21,11 +21,11 @@ First, make sure that you have the "Desktop development with C++" package instal
 You can then select them using the dropdown menu built into the run button.<br><br>
 IMPORTANT when selecting a build target to run, make sure you chose the install version. The regular build version will not work as it won't have the required file structure.
 ### Clion
-You will need to manually set the executable file for each of the four main targets, as we need to run the "installed" executables rather than the built executables. <br>
+You will need to manually set the working directory for each of the four main targets, as we need to run them in the install directory with the correct file structure <br>
 ```
-AssetServer:   $CMakeCurrentGenerationDir$\install\assetServer\AssetServer.exe
-RuntimeServer: $CMakeCurrentGenerationDir$\install\runtimeServer\RuntimeServer.exe
-BraneSurfer:   $CMakeCurrentGenerationDir$\install\braneSurfer\BraneSurfer.exe
-BraneEditor:   $CMakeCurrentGenerationDir$\install\braneEditor\BraneEditor.exe
+AssetServer:   $CMakeCurrentGenerationDir$\install\assetServer\
+RuntimeServer: $CMakeCurrentGenerationDir$\install\runtimeServer\
+BraneSurfer:   $CMakeCurrentGenerationDir$\install\braneSurfer\
+BraneEditor:   $CMakeCurrentGenerationDir$\install\braneEditor\
 ```
 You will only need to set the executable directory as the installation command is automatically run on the building of a target.
